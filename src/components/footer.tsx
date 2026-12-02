@@ -156,9 +156,22 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-6 pb-8 sm:pb-2 sm:flex-row text-xs text-white/70 sm:pr-44">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-6 pb-4 sm:flex-row text-xs text-white/70 sm:pr-44">
           <p>© 2026 Editorial Horizonte · Horizonte Libros. Todos los derechos reservados.</p>
           <p>Lima, Perú · Para envíos a otras regiones del país o al extranjero, coordinar por WhatsApp.</p>
+        </div>
+        <div className="pt-3 pb-6 sm:pb-2 border-t border-white/10 text-center text-xs text-white/70">
+          <a
+            href="https://fastpagepro.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 hover:opacity-90 transition-opacity"
+          >
+            <span>Diseñado &amp; Desarrollado por</span>
+            <span className="font-semibold text-[#F9ECD6] underline underline-offset-2">
+              fastpagepro.com
+            </span>
+          </a>
         </div>
       </div>
 
