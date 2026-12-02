@@ -22,8 +22,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Loader2, CheckCircle, CreditCard, Banknote, QrCode } from 'lucide-react';
+import { Loader2, CheckCircle } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/whatsapp-floating';
+import { PaymentMethodPanel } from '@/components/payment-method-panel';
 import { useAppStore } from '@/lib/store';
 import { toast } from 'sonner';
 import type { Warehouse } from '@/lib/types';
@@ -73,6 +74,7 @@ export function CheckoutDialog() {
     register,
     handleSubmit,
     setValue,
+    watch,
     reset,
     formState: { errors },
   } = useForm<CheckoutForm>({
@@ -84,9 +86,11 @@ export function CheckoutDialog() {
       customerAddress: '',
       customerCity: '',
       warehouseId: '',
-      paymentMethod: 'TARJETA',
+      paymentMethod: 'YAPE',
     },
   });
+
+  const selectedPaymentMethod = watch('paymentMethod');
 
   const mutation = useMutation({
     mutationFn: (data: CheckoutForm) => submitOrder({ ...data, items: cartItems }),
@@ -255,21 +259,24 @@ export function CheckoutDialog() {
               </div>
 
               {/* Medio de Pago */}
-              <div className="space-y-1.5">
+              <div className="space-y-2.5">
                 <Label className="text-xs font-semibold">Medio de Pago *</Label>
                 <Select
-                  defaultValue="TARJETA"
+                  defaultValue="YAPE"
                   onValueChange={(val) => setValue('paymentMethod', val, { shouldValidate: true })}
                 >
                   <SelectTrigger className="w-full rounded-xl h-10">
                     <SelectValue placeholder="Seleccionar medio de pago" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="TARJETA">
-                      💳 Tarjeta de Crédito / Débito (Visa, Mastercard, Amex)
+                    <SelectItem value="YAPE">
+                      📱 Yape (QR directo)
                     </SelectItem>
-                    <SelectItem value="YAPE_PLIN">
-                      📱 Yape / Plin (Comprobante al WhatsApp)
+                    <SelectItem value="PLIN">
+                      📲 Plin (QR directo)
+                    </SelectItem>
+                    <SelectItem value="PAYPAL">
+                      💳 PayPal (Link de pago / Tarjetas)
                     </SelectItem>
                     <SelectItem value="TRANSFERENCIA">
                       🏦 Transferencia Bancaria (BCP / BBVA / Interbank)
@@ -279,6 +286,8 @@ export function CheckoutDialog() {
                     </SelectItem>
                   </SelectContent>
                 </Select>
+
+                <PaymentMethodPanel method={selectedPaymentMethod} total={total} />
               </div>
 
               {/* Total resumen */}

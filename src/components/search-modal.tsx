@@ -37,8 +37,6 @@ export function SearchModal() {
   useEffect(() => {
     if (searchOpen) {
       setTimeout(() => inputRef.current?.focus(), 80);
-    } else {
-      setQuery('');
     }
   }, [searchOpen]);
 

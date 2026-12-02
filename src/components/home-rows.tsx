@@ -1,50 +1,74 @@
 'use client';
 
 import * as React from 'react';
-import Link from 'next/link';
-import { Sparkles, ArrowRight } from 'lucide-react';
-import { BookCard } from '@/components/book-card';
+import { HomeBookSection } from '@/components/home-book-section';
+import { HomeCollectionsStrip } from '@/components/home-collections-strip';
 import type { BookWithDetails } from '@/lib/types';
 
 interface HomeRowsProps {
   novedades: BookWithDetails[];
+  arguedas: BookWithDetails[];
+  narrativa: BookWithDetails[];
+  ensayo: BookWithDetails[];
+  poesiaYOtros: BookWithDetails[];
 }
 
-export function HomeRows({ novedades }: HomeRowsProps) {
+export function HomeRows({
+  novedades,
+  arguedas,
+  narrativa,
+  ensayo,
+  poesiaYOtros,
+}: HomeRowsProps) {
   return (
-    <div className="w-full py-12 sm:py-16">
-      {/* ─── FILA: NOVEDADES EDITORIALES 2026 ─── */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider mb-2">
-              <Sparkles className="size-3.5" />
-              Lanzamientos Oficiales 2026
-            </div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-              Novedades
-            </h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Nuevas publicaciones y revisiones críticas de nuestro catálogo
-            </p>
-          </div>
+    <div className="w-full">
+      {/* 1. Novedades Oficiales (Grid de 6 libros) */}
+      <HomeBookSection
+        title="Novedades"
+        viewAllHref="/catalogo?novedades=true"
+        books={novedades}
+        mode="grid"
+        variant="white"
+      />
 
-          <Link
-            href="/catalogo"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-primary hover:underline group"
-          >
-            <span>Ver todo el catálogo</span>
-            <ArrowRight className="size-4 group-hover:translate-x-0.5 transition-transform" />
-          </Link>
-        </div>
+      {/* 2. Colección José María Arguedas (Carrusel horizontal con flechas) */}
+      <HomeBookSection
+        title="Colección José María Arguedas (CJMA)"
+        viewAllHref="/catalogo?collection=cjma"
+        books={arguedas}
+        mode="carousel"
+        variant="cream"
+      />
 
-        {/* Novedades Grid — 4 productos destacados, formato amplio y visual */}
-        <div className="grid grid-cols-2 gap-3 sm:gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-          {novedades.slice(0, 4).map((book) => (
-            <BookCard key={book.id} book={book} />
-          ))}
-        </div>
-      </section>
+      {/* 3. Banda de 3 colecciones destacadas */}
+      <HomeCollectionsStrip />
+
+      {/* 4. Colección Narrativa (Grid en banda crema) */}
+      <HomeBookSection
+        title="Narrativa Peruana (CN)"
+        viewAllHref="/catalogo?collection=cn"
+        books={narrativa}
+        mode="grid"
+        variant="cream"
+      />
+
+      {/* 5. Colección Ensayo y Ciencias Sociales (Grid sobre blanco) */}
+      <HomeBookSection
+        title="Ensayo y Ciencias Sociales (CE)"
+        viewAllHref="/catalogo?collection=ce"
+        books={ensayo}
+        mode="grid"
+        variant="white"
+      />
+
+      {/* 6. Poesía, Vallejo e Infanto-Juvenil (Carrusel en banda crema) */}
+      <HomeBookSection
+        title="Poesía, Vallejo e Infanto-Juvenil"
+        viewAllHref="/catalogo?collection=cp"
+        books={poesiaYOtros}
+        mode="carousel"
+        variant="cream"
+      />
     </div>
   );
 }

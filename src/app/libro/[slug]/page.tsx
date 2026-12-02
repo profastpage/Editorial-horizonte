@@ -1,7 +1,10 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getAllBooks, getBookBySlug, getRelatedBooks } from '@/lib/books';
+import { getAllBooks, getRelatedBooks } from '@/lib/books';
+import { getSanityBookBySlug } from '@/lib/sanity';
 import { BookDetailView } from '@/components/book-detail-view';
+
+export const revalidate = 30;
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -16,7 +19,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const book = getBookBySlug(slug);
+  const book = await getSanityBookBySlug(slug);
 
   if (!book) {
     return {
@@ -68,7 +71,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function BookPage({ params }: PageProps) {
   const { slug } = await params;
-  const book = getBookBySlug(slug);
+  const book = await getSanityBookBySlug(slug);
 
   if (!book) {
     notFound();

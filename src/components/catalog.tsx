@@ -161,8 +161,31 @@ export function CatalogSection({
   const [selectedColeccion, setSelectedColeccion] = useState<string | null>(null);
   const [selectedSerie, setSelectedSerie] = useState<string | null>(null);
   const [selectedOrigin, setSelectedOrigin] = useState<'PROPIO' | 'TERCERO' | null>(null);
+  const [onlyNovedades, setOnlyNovedades] = useState(false);
 
   const searchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Sync URL query params (?collection=..., ?novedades=true, ?q=...) on mount / navigation
+  useEffect(() => {
+    const syncFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const col = params.get('collection');
+      const nov = params.get('novedades');
+      const q = params.get('q');
+
+      if (col) {
+        setSelectedColeccion(col.toLowerCase());
+        setSelectedSerie(null);
+      }
+      setOnlyNovedades(nov === 'true' || nov === '1');
+      if (q !== null) {
+        setSearchQuery(q);
+      }
+    };
+    syncFromUrl();
+    window.addEventListener('popstate', syncFromUrl);
+    return () => window.removeEventListener('popstate', syncFromUrl);
+  }, [setSearchQuery]);
 
   useEffect(() => {
     if (searchTimeout.current) clearTimeout(searchTimeout.current);
@@ -201,6 +224,11 @@ export function CatalogSection({
         return false;
       }
 
+      // 2.5 Solo novedades si ?novedades=true
+      if (onlyNovedades && !book.isNew) {
+        return false;
+      }
+
       // 3. Colección filter
       if (selectedColeccion && !bookMatchesCollection(book, selectedColeccion)) {
         return false;
@@ -215,7 +243,7 @@ export function CatalogSection({
 
       return true;
     });
-  }, [allBooks, debouncedSearch, selectedSello, selectedColeccion, selectedSerie, selectedOrigin]);
+  }, [allBooks, debouncedSearch, selectedSello, selectedColeccion, selectedSerie, selectedOrigin, onlyNovedades]);
 
   const activeColeccionObj = COLECCIONES_HORIZONTE.find((c) => c.id === selectedColeccion);
 
