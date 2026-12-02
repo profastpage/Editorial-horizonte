@@ -476,7 +476,7 @@ export function BookDetailView({ book, relatedBooks }: BookDetailViewProps) {
 
                     <strong className="block text-foreground font-semibold">Envíos a todo Lima</strong>
 
-                    <span className="text-muted-foreground">Lima Metropolitana (24-48h). Para envíos a provincia coordinar por WhatsApp.</span>
+                    <span className="text-muted-foreground">Lima Metropolitana (24-48h). Para envíos a otras regiones del país o al extranjero, coordinar por WhatsApp.</span>
 
                   </div>
 
@@ -500,19 +500,18 @@ export function BookDetailView({ book, relatedBooks }: BookDetailViewProps) {
 
 
 
-                <div className="flex items-center gap-3 p-3.5 rounded-xl border border-border/60 bg-card/60">
-
-                  <ShieldCheck className="size-5 text-primary shrink-0" />
-
+                <a
+                  href="https://wa.me/51955637859"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/5 hover:bg-emerald-500/10 transition-colors"
+                >
+                  <MessageCircle className="size-5 text-[#25D366] shrink-0" />
                   <div className="text-xs">
-
-                    <strong className="block text-foreground font-semibold">Edición oficial garantizada</strong>
-
-                    <span className="text-muted-foreground">Sello editorial certificado contra la piratería. Ejemplar nuevo y sellado.</span>
-
+                    <strong className="block text-foreground font-semibold">Coordinar envíos por WhatsApp</strong>
+                    <span className="text-emerald-700 dark:text-emerald-400 font-medium">+51 955 637 859 · Atención directa en línea</span>
                   </div>
-
-                </div>
+                </a>
 
               </div>
 

@@ -25,7 +25,8 @@ import {
   Minus,
   Truck,
   MapPin,
-  ShieldCheck,
+  ShieldCheck,
+  MessageCircle,
   Star,
   Users,
   Layers,
@@ -561,8 +562,8 @@ export function BookDetail({ book, open, onOpenChange, onSelectRelatedTitle }: B
                   <span>Retiro en San Miguel</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <ShieldCheck className="size-3.5 text-primary shrink-0" />
-                  <span>Edición Oficial Garantizada</span>
+                  <MessageCircle className="size-3.5 text-[#25D366] shrink-0" />
+                  <a href="https://wa.me/51955637859" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">WhatsApp: +51 955 637 859</a>
                 </div>
               </div>
             </div>

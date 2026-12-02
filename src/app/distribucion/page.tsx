@@ -63,7 +63,7 @@ export default function DistribucionPage() {
       num: '01',
       title: 'Librerías y Puntos de Venta',
       description:
-        'Abastecemos a librerías independientes y comerciales en Lima y provincias con condiciones preferenciales, esquemas de consignación y descuentos escalonados por volumen.',
+        'Abastecemos a librerías independientes y comerciales en Lima Metropolitana, otras regiones del país y el extranjero con condiciones preferenciales, esquemas de consignación y descuentos escalonados por volumen.',
     },
     {
       num: '02',

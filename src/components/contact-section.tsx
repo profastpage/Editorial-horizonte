@@ -132,7 +132,7 @@ export function ContactSection() {
             </div>
 
             <div className="pt-3 border-t border-border/40 text-xs text-muted-foreground">
-              Envíos garantizados a todo Lima Metropolitana y provincias.
+              Envíos en Lima Metropolitana. Para envíos a otras regiones del país o al extranjero, coordinar por WhatsApp.
             </div>
           </motion.div>
         </div>

@@ -158,7 +158,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-6 pb-8 sm:pb-2 sm:flex-row text-xs text-white/70 sm:pr-44">
           <p>© 2026 Editorial Horizonte · Horizonte Libros. Todos los derechos reservados.</p>
-          <p>Lima, Perú · Envíos a todo Lima Metropolitana y provincias.</p>
+          <p>Lima, Perú · Para envíos a otras regiones del país o al extranjero, coordinar por WhatsApp.</p>
         </div>
       </div>
 
