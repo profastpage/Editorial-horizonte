@@ -28,7 +28,7 @@ export function CartPanel() {
 
   return (
     <Sheet open={cartOpen} onOpenChange={setCartOpen}>
-      <SheetContent side="right" className="flex flex-col w-full sm:max-w-md">
+      <SheetContent side="right" className="flex flex-col w-[90vw] max-w-sm sm:max-w-md p-5 sm:p-6">
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2">
             <ShoppingBag className="size-4" />
@@ -58,7 +58,7 @@ export function CartPanel() {
           </div>
         ) : (
           <>
-            <ScrollArea className="flex-1 -mx-4 px-4">
+            <ScrollArea className="flex-1 pr-2">
               <AnimatePresence initial={false}>
                 {cartItems.map((item) => (
                   <motion.div
