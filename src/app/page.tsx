@@ -1,6 +1,6 @@
 import { Navbar } from '@/components/navbar';
 import { HomeRows } from '@/components/home-rows';
-import { FeaturesSection } from '@/components/features-section';
+import { HomeAllBooks } from '@/components/home-all-books';
 import { AboutSection } from '@/components/about';
 import { ContactSection } from '@/components/contact-section';
 import { NewsletterCta } from '@/components/newsletter-cta';
@@ -19,6 +19,7 @@ function sortWithCoversFirst(list: BookWithDetails[]): BookWithDetails[] {
 export default async function Home() {
   const books = await getSanityBooks();
 
+  const allSorted = sortWithCoversFirst(books);
   const novedades = sortWithCoversFirst(books.filter((b) => b.isNew));
   const arguedas = sortWithCoversFirst(books.filter((b) => b.collectionId === 'cjma'));
   const narrativa = sortWithCoversFirst(books.filter((b) => b.collectionId === 'cn'));
@@ -40,7 +41,7 @@ export default async function Home() {
           ensayo={ensayo}
           poesiaYOtros={poesiaYOtros}
         />
-        <FeaturesSection />
+        <HomeAllBooks books={allSorted} />
         <AboutSection />
         <ContactSection />
       </main>
