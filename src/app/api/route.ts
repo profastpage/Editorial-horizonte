@@ -102,7 +102,7 @@ export async function GET(request: NextRequest) {
       }
 
       case "warehouses": {
-        return NextResponse.json(seedData.warehouses.filter((w) => w.isActive));
+        return NextResponse.json(seedData.warehouses.filter((w) => w.isActive !== false));
       }
 
       case "orders": {

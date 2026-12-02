@@ -120,9 +120,22 @@ export function CheckoutDialog() {
 
   const total = cartTotal();
 
+  const deliveryOptions =
+    warehouses.length > 0
+      ? [
+          ...warehouses.map((wh) => ({ id: wh.id, label: `Retiro en ${wh.name} (Jirón Sucre 470, San Miguel)` })),
+          { id: 'delivery_lima', label: 'Delivery en Lima Metropolitana (24-48h)' },
+          { id: 'envio_regiones', label: 'Otras regiones del país o extranjero (Coordinar por WhatsApp)' },
+        ]
+      : [
+          { id: 'wh_san_miguel', label: 'Retiro en Jirón Sucre 470, San Miguel (Gratuito)' },
+          { id: 'delivery_lima', label: 'Delivery en Lima Metropolitana (24-48h)' },
+          { id: 'envio_regiones', label: 'Otras regiones del país o extranjero (Coordinar por WhatsApp)' },
+        ];
+
   return (
     <Dialog open={checkoutOpen} onOpenChange={handleClose}>
-      <DialogContent className="max-w-lg sm:max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl">
+      <DialogContent className="max-w-lg sm:max-w-2xl md:max-w-4xl max-h-[92vh] overflow-y-auto md:overflow-visible rounded-2xl">
         {success ? (
           <div className="flex flex-col items-center justify-center py-8 text-center space-y-4">
             <div className="size-16 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
@@ -169,159 +182,165 @@ export function CheckoutDialog() {
               </DialogDescription>
             </DialogHeader>
 
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 pt-2">
-              <div className="space-y-1.5">
-                <Label htmlFor="name" className="text-xs font-semibold">Nombre y Apellidos *</Label>
-                <Input
-                  id="name"
-                  placeholder="Tu nombre completo"
-                  className="rounded-xl h-10"
-                  {...register('customerName')}
-                />
-                {errors.customerName && (
-                  <p className="text-xs text-destructive">{errors.customerName.message}</p>
-                )}
+            <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+              {/* Columna Izquierda: Datos del Cliente y Entrega */}
+              <div className="space-y-3">
+                <div className="space-y-1">
+                  <Label htmlFor="name" className="text-xs font-semibold">Nombre y Apellidos *</Label>
+                  <Input
+                    id="name"
+                    placeholder="Tu nombre completo"
+                    className="rounded-xl h-9"
+                    {...register('customerName')}
+                  />
+                  {errors.customerName && (
+                    <p className="text-xs text-destructive">{errors.customerName.message}</p>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div className="space-y-1">
+                    <Label htmlFor="email" className="text-xs font-semibold">Correo electrónico *</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="tu@email.com"
+                      className="rounded-xl h-9"
+                      {...register('customerEmail')}
+                    />
+                    {errors.customerEmail && (
+                      <p className="text-xs text-destructive">{errors.customerEmail.message}</p>
+                    )}
+                  </div>
+                  <div className="space-y-1">
+                    <Label htmlFor="phone" className="text-xs font-semibold">Teléfono / WhatsApp *</Label>
+                    <Input
+                      id="phone"
+                      placeholder="+51 987 654 321"
+                      className="rounded-xl h-9"
+                      {...register('customerPhone')}
+                    />
+                    {errors.customerPhone && (
+                      <p className="text-xs text-destructive">{errors.customerPhone.message}</p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div className="space-y-1">
+                    <Label htmlFor="address" className="text-xs font-semibold">Dirección de entrega *</Label>
+                    <Input
+                      id="address"
+                      placeholder="Av. / Jr. / Calle y número"
+                      className="rounded-xl h-9"
+                      {...register('customerAddress')}
+                    />
+                    {errors.customerAddress && (
+                      <p className="text-xs text-destructive">{errors.customerAddress.message}</p>
+                    )}
+                  </div>
+                  <div className="space-y-1">
+                    <Label htmlFor="city" className="text-xs font-semibold">Distrito / Ciudad *</Label>
+                    <Input
+                      id="city"
+                      placeholder="Ej. San Miguel, Miraflores..."
+                      className="rounded-xl h-9"
+                      {...register('customerCity')}
+                    />
+                    {errors.customerCity && (
+                      <p className="text-xs text-destructive">{errors.customerCity.message}</p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Modalidad de Entrega / Retiro */}
+                <div className="space-y-1">
+                  <Label className="text-xs font-semibold">Modalidad de Entrega / Retiro *</Label>
+                  <Select onValueChange={(val) => setValue('warehouseId', val, { shouldValidate: true })}>
+                    <SelectTrigger className="w-full rounded-xl h-9">
+                      <SelectValue placeholder="Seleccionar modalidad de entrega" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {deliveryOptions.map((opt) => (
+                        <SelectItem key={opt.id} value={opt.id}>
+                          {opt.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  {errors.warehouseId && (
+                    <p className="text-xs text-destructive">{errors.warehouseId.message}</p>
+                  )}
+                </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="space-y-1.5">
-                  <Label htmlFor="email" className="text-xs font-semibold">Correo electrónico *</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder="tu@email.com"
-                    className="rounded-xl h-10"
-                    {...register('customerEmail')}
-                  />
-                  {errors.customerEmail && (
-                    <p className="text-xs text-destructive">{errors.customerEmail.message}</p>
-                  )}
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="phone" className="text-xs font-semibold">Teléfono / WhatsApp *</Label>
-                  <Input
-                    id="phone"
-                    placeholder="+51 987 654 321"
-                    className="rounded-xl h-10"
-                    {...register('customerPhone')}
-                  />
-                  {errors.customerPhone && (
-                    <p className="text-xs text-destructive">{errors.customerPhone.message}</p>
-                  )}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="space-y-1.5">
-                  <Label htmlFor="address" className="text-xs font-semibold">Dirección de entrega *</Label>
-                  <Input
-                    id="address"
-                    placeholder="Av. / Jr. / Calle y número"
-                    className="rounded-xl h-10"
-                    {...register('customerAddress')}
-                  />
-                  {errors.customerAddress && (
-                    <p className="text-xs text-destructive">{errors.customerAddress.message}</p>
-                  )}
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="city" className="text-xs font-semibold">Distrito (Lima) *</Label>
-                  <Input
-                    id="city"
-                    placeholder="Ej. San Miguel, Miraflores..."
-                    className="rounded-xl h-10"
-                    {...register('customerCity')}
-                  />
-                  {errors.customerCity && (
-                    <p className="text-xs text-destructive">{errors.customerCity.message}</p>
-                  )}
-                </div>
-              </div>
-
-              {/* Punto de Retiro o Delivery */}
-              <div className="space-y-1.5">
-                <Label className="text-xs font-semibold">Modalidad de Entrega / Retiro *</Label>
-                <Select onValueChange={(val) => setValue('warehouseId', val, { shouldValidate: true })}>
-                  <SelectTrigger className="w-full rounded-xl h-10">
-                    <SelectValue placeholder="Seleccionar modalidad de entrega" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {warehouses.map((wh) => (
-                      <SelectItem key={wh.id} value={wh.id}>
-                        {wh.name}
+              {/* Columna Derecha: Medio de Pago, QR, Total y Confirmar */}
+              <div className="flex flex-col justify-between space-y-3">
+                <div className="space-y-2">
+                  <Label className="text-xs font-semibold">Medio de Pago *</Label>
+                  <Select
+                    defaultValue="YAPE"
+                    onValueChange={(val) => setValue('paymentMethod', val, { shouldValidate: true })}
+                  >
+                    <SelectTrigger className="w-full rounded-xl h-9">
+                      <SelectValue placeholder="Seleccionar medio de pago" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="YAPE">
+                        📱 Yape (QR directo)
                       </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                {errors.warehouseId && (
-                  <p className="text-xs text-destructive">{errors.warehouseId.message}</p>
-                )}
-              </div>
+                      <SelectItem value="PLIN">
+                        📲 Plin (QR directo)
+                      </SelectItem>
+                      <SelectItem value="PAYPAL">
+                        💳 PayPal (Link de pago / Tarjetas)
+                      </SelectItem>
+                      <SelectItem value="TRANSFERENCIA">
+                        🏦 Transferencia Bancaria (BCP / BBVA / Interbank)
+                      </SelectItem>
+                      <SelectItem value="EFECTIVO">
+                        💵 Pago en efectivo al retirar en San Miguel
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
 
-              {/* Medio de Pago */}
-              <div className="space-y-2.5">
-                <Label className="text-xs font-semibold">Medio de Pago *</Label>
-                <Select
-                  defaultValue="YAPE"
-                  onValueChange={(val) => setValue('paymentMethod', val, { shouldValidate: true })}
-                >
-                  <SelectTrigger className="w-full rounded-xl h-10">
-                    <SelectValue placeholder="Seleccionar medio de pago" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="YAPE">
-                      📱 Yape (QR directo)
-                    </SelectItem>
-                    <SelectItem value="PLIN">
-                      📲 Plin (QR directo)
-                    </SelectItem>
-                    <SelectItem value="PAYPAL">
-                      💳 PayPal (Link de pago / Tarjetas)
-                    </SelectItem>
-                    <SelectItem value="TRANSFERENCIA">
-                      🏦 Transferencia Bancaria (BCP / BBVA / Interbank)
-                    </SelectItem>
-                    <SelectItem value="EFECTIVO">
-                      💵 Pago en efectivo al retirar en San Miguel
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
-
-                <PaymentMethodPanel method={selectedPaymentMethod} total={total} />
-              </div>
-
-              {/* Total resumen */}
-              <div className="rounded-xl bg-muted/50 p-3.5 space-y-1.5 border border-border/60">
-                <div className="flex justify-between text-xs text-muted-foreground">
-                  <span>Subtotal ({cartItems.length} libros)</span>
-                  <span>S/ {total.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                  <PaymentMethodPanel method={selectedPaymentMethod} total={total} />
                 </div>
-                <div className="flex justify-between text-xs text-muted-foreground">
-                  <span>Envío en Lima Metropolitana</span>
-                  <span className="text-primary font-medium">Coordinado (o retiro gratuito)</span>
-                </div>
-                <div className="flex justify-between font-bold text-sm text-foreground border-t border-border/50 pt-2">
-                  <span>Total a pagar</span>
-                  <span className="text-primary text-base">
-                    S/ {total.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                  </span>
+
+                <div className="space-y-2.5 pt-1">
+                  <div className="rounded-xl bg-muted/50 p-3 space-y-1 border border-border/60">
+                    <div className="flex justify-between text-xs text-muted-foreground">
+                      <span>Subtotal ({cartItems.length} libros)</span>
+                      <span>S/ {total.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                    </div>
+                    <div className="flex justify-between text-xs text-muted-foreground">
+                      <span>Envío</span>
+                      <span className="text-primary font-medium">Coordinado (o retiro gratuito)</span>
+                    </div>
+                    <div className="flex justify-between font-bold text-sm text-foreground border-t border-border/50 pt-1.5">
+                      <span>Total a pagar</span>
+                      <span className="text-primary text-base">
+                        S/ {total.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                      </span>
+                    </div>
+                  </div>
+
+                  <Button
+                    type="submit"
+                    className="w-full gap-2 rounded-xl font-bold h-10 bg-[#1a3c34] hover:bg-[#142e28] text-white"
+                    disabled={mutation.isPending}
+                  >
+                    {mutation.isPending ? (
+                      <>
+                        <Loader2 className="size-4 animate-spin" />
+                        Procesando orden...
+                      </>
+                    ) : (
+                      `Confirmar pedido por S/ ${total.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                    )}
+                  </Button>
                 </div>
               </div>
-
-              <Button
-                type="submit"
-                className="w-full gap-2 rounded-xl font-bold h-11"
-                disabled={mutation.isPending}
-              >
-                {mutation.isPending ? (
-                  <>
-                    <Loader2 className="size-4 animate-spin" />
-                    Procesando orden...
-                  </>
-                ) : (
-                  `Confirmar pedido por S/ ${total.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-                )}
-              </Button>
             </form>
           </>
         )}
