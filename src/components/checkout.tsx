@@ -123,14 +123,14 @@ export function CheckoutDialog() {
   const deliveryOptions =
     warehouses.length > 0
       ? [
-          ...warehouses.map((wh) => ({ id: wh.id, label: `Retiro en ${wh.name} (Jirón Sucre 470, San Miguel)` })),
-          { id: 'delivery_lima', label: 'Delivery en Lima Metropolitana (24-48h)' },
-          { id: 'envio_regiones', label: 'Otras regiones del país o extranjero (Coordinar por WhatsApp)' },
+          ...warehouses.map((wh) => ({ id: wh.id, label: `Retiro en San Miguel (Jr. Sucre 470)` })),
+          { id: 'delivery_lima', label: 'Delivery Lima Metropolitana (24-48h)' },
+          { id: 'envio_regiones', label: 'Otras regiones o extranjero (WhatsApp)' },
         ]
       : [
-          { id: 'wh_san_miguel', label: 'Retiro en Jirón Sucre 470, San Miguel (Gratuito)' },
-          { id: 'delivery_lima', label: 'Delivery en Lima Metropolitana (24-48h)' },
-          { id: 'envio_regiones', label: 'Otras regiones del país o extranjero (Coordinar por WhatsApp)' },
+          { id: 'wh_san_miguel', label: 'Retiro en San Miguel (Jr. Sucre 470)' },
+          { id: 'delivery_lima', label: 'Delivery Lima Metropolitana (24-48h)' },
+          { id: 'envio_regiones', label: 'Otras regiones o extranjero (WhatsApp)' },
         ];
 
   return (
@@ -260,9 +260,9 @@ export function CheckoutDialog() {
                     <SelectTrigger className="w-full rounded-xl h-9">
                       <SelectValue placeholder="Seleccionar modalidad de entrega" />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="max-w-[calc(100vw-2.5rem)]">
                       {deliveryOptions.map((opt) => (
-                        <SelectItem key={opt.id} value={opt.id}>
+                        <SelectItem key={opt.id} value={opt.id} className="whitespace-normal">
                           {opt.label}
                         </SelectItem>
                       ))}
@@ -285,7 +285,7 @@ export function CheckoutDialog() {
                     <SelectTrigger className="w-full rounded-xl h-9">
                       <SelectValue placeholder="Seleccionar medio de pago" />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="max-w-[calc(100vw-2.5rem)]">
                       <SelectItem value="YAPE">
                         📱 Yape (QR directo)
                       </SelectItem>
