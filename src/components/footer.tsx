@@ -142,11 +142,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/mi-cuenta" className="hover:text-[#F9ECD6] transition-colors">
-                  Mi cuenta y Pedidos
-                </Link>
-              </li>
-              <li>
                 <Link href="/#contacto" className="hover:text-[#F9ECD6] transition-colors">
                   Pedidos especiales
                 </Link>

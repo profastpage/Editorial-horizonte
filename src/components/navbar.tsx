@@ -16,7 +16,6 @@ import {
   Menu,
   Sun,
   Moon,
-  User,
   Search,
   ChevronRight,
   Instagram,
@@ -95,13 +94,6 @@ export function Navbar() {
                 <Sun className="size-3.5 scale-100 dark:scale-0 transition-transform" />
                 <Moon className="size-3.5 scale-0 dark:scale-100 -mt-3.5 transition-transform" />
               </button>
-              <Link
-                href="/mi-cuenta"
-                className="inline-flex items-center gap-1 font-semibold hover:text-[#1a3c34] dark:hover:text-white transition-colors"
-              >
-                <User className="size-3.5" />
-                <span>Mi cuenta</span>
-              </Link>
             </div>
           </div>
         </div>
