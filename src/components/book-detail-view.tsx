@@ -236,7 +236,7 @@ export function BookDetailView({ book, relatedBooks }: BookDetailViewProps) {
 
   return (
 
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="flex min-h-screen flex-col bg-background text-foreground overflow-x-clip">
 
       <Navbar />
 
@@ -306,7 +306,7 @@ export function BookDetailView({ book, relatedBooks }: BookDetailViewProps) {
 
             {/* ─── COLUMNA IZQUIERDA: Portada 3D Limpia (Sin Recortes) ─── */}
 
-            <div className="relative flex flex-col items-center">
+            <div className="relative flex flex-col items-center min-w-0">
 
               <div className="relative w-full rounded-2xl border border-border/70 bg-gradient-to-b from-muted/60 via-muted/30 to-muted/50 p-4 sm:p-8 overflow-hidden shadow-sm">
 
@@ -521,7 +521,7 @@ export function BookDetailView({ book, relatedBooks }: BookDetailViewProps) {
 
             {/* ─── COLUMNA DERECHA: Datos Editoriales y Caja de Compra ─── */}
 
-            <div className="space-y-8">
+            <div className="space-y-8 min-w-0">
 
               <div className="space-y-4">
 
@@ -529,7 +529,7 @@ export function BookDetailView({ book, relatedBooks }: BookDetailViewProps) {
 
                 <div className="flex flex-wrap items-center gap-2">
 
-                  <Badge variant="secondary" className="text-xs font-semibold uppercase tracking-wider py-1 px-3">
+                  <Badge variant="secondary" className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider py-1 px-3 whitespace-normal text-left max-w-full leading-snug">
 
                     {collectionName}
 
