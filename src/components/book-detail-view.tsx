@@ -242,21 +242,21 @@ export function BookDetailView({ book, relatedBooks }: BookDetailViewProps) {
 
 
 
-      <main className="flex-1 pt-24 pb-20">
+      <main className="flex-1 pt-5 sm:pt-7 pb-14">
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
           {/* ─── Breadcrumbs & Volver ─── */}
 
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 text-sm text-muted-foreground">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-muted-foreground">
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
 
               <Link
 
                 href="/catalogo"
 
-                className="inline-flex items-center gap-1.5 font-medium hover:text-foreground transition-colors group"
+                className="inline-flex items-center gap-1.5 font-medium hover:text-foreground transition-colors group whitespace-nowrap shrink-0"
 
               >
 
@@ -268,7 +268,7 @@ export function BookDetailView({ book, relatedBooks }: BookDetailViewProps) {
 
               <span>/</span>
 
-              <span className="text-foreground/70">{collectionName}</span>
+              <span className="text-foreground/70 truncate max-w-[170px] sm:max-w-none">{collectionName}</span>
 
               <span>/</span>
 
@@ -308,7 +308,7 @@ export function BookDetailView({ book, relatedBooks }: BookDetailViewProps) {
 
             <div className="relative flex flex-col items-center">
 
-              <div className="relative w-full rounded-2xl border border-border/70 bg-gradient-to-b from-muted/60 via-muted/30 to-muted/50 p-6 sm:p-10 overflow-hidden shadow-sm">
+              <div className="relative w-full rounded-2xl border border-border/70 bg-gradient-to-b from-muted/60 via-muted/30 to-muted/50 p-4 sm:p-8 overflow-hidden shadow-sm">
 
                 {/* Resplandor ambiental de la portada */}
 
@@ -336,7 +336,7 @@ export function BookDetailView({ book, relatedBooks }: BookDetailViewProps) {
 
                 {/* Badges superiores */}
 
-                <div className="relative z-10 w-full flex items-center justify-between mb-6">
+                <div className="relative z-10 w-full flex items-center justify-between mb-3 sm:mb-5">
 
                   <span className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider bg-background/90 backdrop-blur-sm border border-border/60 text-foreground">
 
@@ -372,9 +372,9 @@ export function BookDetailView({ book, relatedBooks }: BookDetailViewProps) {
 
                 {/* Portada física 3D Editorial */}
 
-                <div className="relative z-10 my-4 flex items-center justify-center">
+                <div className="relative z-10 my-2 flex items-center justify-center">
 
-                  <div className="relative group max-w-[280px] sm:max-w-[320px] transition-transform duration-500 hover:scale-[1.03]">
+                  <div className="relative group max-w-[230px] sm:max-w-[290px] transition-transform duration-500 hover:scale-[1.03]">
 
                     <div className="relative overflow-hidden rounded-r-md rounded-l-xs shadow-[0_20px_45px_-10px_rgba(0,0,0,0.35)] dark:shadow-[0_22px_55px_-10px_rgba(0,0,0,0.7)] border border-black/10 bg-card">
 

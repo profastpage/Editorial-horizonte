@@ -83,7 +83,7 @@ export default function DistribucionPage() {
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Navbar />
 
-      <main className="flex-1 pt-24 sm:pt-28 pb-20">
+      <main className="flex-1 pt-6 sm:pt-10 pb-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20">
           {/* ─── 1. CABECERA EDITORIAL ELEGANTE ─── */}
           <div className="max-w-3xl space-y-3">
