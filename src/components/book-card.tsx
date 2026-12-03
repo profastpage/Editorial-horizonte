@@ -70,37 +70,37 @@ export const BookCard = React.forwardRef<HTMLDivElement, BookCardProps>(
             )}
           </div>
 
-          {/* Escenario de portada estilo librería (alineada al fondo, limpia y sin recortes) */}
-          <div className="relative h-[190px] sm:h-[215px] w-full flex items-end justify-center mb-3 overflow-hidden">
+          {/* Escenario de portada uniforme (mismo alto y ancho en todos los dispositivos) */}
+          <div className="relative w-full aspect-[3/4] mb-3 overflow-hidden rounded-r-md rounded-l-2xs shadow-[0_8px_18px_-6px_rgba(0,0,0,0.25)] border border-black/10 bg-[#f7f4ee] dark:bg-stone-900">
             {imageUrl ? (
-              <div className="relative max-h-full max-w-[85%] overflow-hidden rounded-r-sm rounded-l-2xs shadow-[0_8px_16px_-6px_rgba(0,0,0,0.28)] border border-black/10 transition-transform duration-300 group-hover:scale-[1.03]">
+              <div className="relative w-full h-full transition-transform duration-300 group-hover:scale-[1.03]">
                 <img
                   src={imageUrl}
                   alt={`Portada de ${book.title}`}
-                  className="max-h-[185px] sm:max-h-[210px] w-auto object-contain block select-none"
+                  className="w-full h-full object-cover object-center block select-none"
                   loading="lazy"
                 />
-                <div className="absolute inset-y-0 left-0 w-2 bg-gradient-to-r from-black/25 via-black/10 to-transparent pointer-events-none" />
+                <div className="absolute inset-y-0 left-0 w-2.5 bg-gradient-to-r from-black/25 via-black/10 to-transparent pointer-events-none" />
               </div>
             ) : (
-              <div className="w-32 sm:w-36 h-[180px] sm:h-[200px] flex flex-col justify-between p-3 text-center bg-[#f7f4ee] dark:bg-stone-900 border border-stone-300 dark:border-stone-700 rounded-r-md rounded-l-2xs shadow-[0_8px_16px_-6px_rgba(0,0,0,0.22)] relative overflow-hidden select-none transition-transform duration-300 group-hover:scale-[1.03]">
+              <div className="w-full h-full flex flex-col justify-between p-3.5 sm:p-4 text-center bg-[#f7f4ee] dark:bg-stone-900 relative overflow-hidden select-none transition-transform duration-300 group-hover:scale-[1.03]">
                 <div className="flex justify-center pt-1 opacity-40">
-                  <BookOpen className="size-5 text-foreground stroke-1" />
+                  <BookOpen className="size-6 text-foreground stroke-1" />
                 </div>
-                <div className="my-auto px-1 space-y-1">
-                  <span className="font-serif text-[11px] font-bold text-foreground leading-snug line-clamp-3">
+                <div className="my-auto px-1 space-y-1.5">
+                  <span className="font-serif text-xs sm:text-sm font-bold text-foreground leading-snug line-clamp-4">
                     {book.title}
                   </span>
-                  <span className="text-[9px] text-muted-foreground block line-clamp-1">
+                  <span className="text-[10px] text-muted-foreground block line-clamp-1">
                     {authors}
                   </span>
                 </div>
-                <div className="pt-1.5 border-t border-black/5 dark:border-white/5">
-                  <span className="text-[8px] text-muted-foreground font-medium">
+                <div className="pt-2 border-t border-black/5 dark:border-white/5">
+                  <span className="text-[9px] text-muted-foreground font-medium">
                     {book.formatDescription || `${book.pages || 160} págs.`}
                   </span>
                 </div>
-                <div className="absolute inset-y-0 left-0 w-2 bg-gradient-to-r from-black/25 via-black/10 to-transparent pointer-events-none" />
+                <div className="absolute inset-y-0 left-0 w-2.5 bg-gradient-to-r from-black/25 via-black/10 to-transparent pointer-events-none" />
               </div>
             )}
           </div>
@@ -108,10 +108,10 @@ export const BookCard = React.forwardRef<HTMLDivElement, BookCardProps>(
           {/* Título y Autor centrados (estilo librería) */}
           <div className="flex flex-col flex-1 justify-between gap-2">
             <div className="space-y-1">
-              <h3 className="font-serif font-bold text-xs sm:text-sm text-foreground line-clamp-2 leading-snug min-h-[2.25rem] group-hover:text-primary transition-colors">
+              <h3 className="font-serif font-bold text-xs sm:text-sm text-foreground line-clamp-2 leading-snug min-h-[2.3rem] sm:min-h-[2.5rem] group-hover:text-primary transition-colors">
                 {book.title}
               </h3>
-              <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wide text-[#1a3c34] dark:text-emerald-400 line-clamp-1">
+              <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wide text-[#1a3c34] dark:text-emerald-400 line-clamp-1 min-h-[1rem]">
                 {authors}
               </p>
             </div>
